@@ -1,0 +1,134 @@
+### Crear Director
+POST http://localhost:8080/directores
+Content-Type: application/json
+
+{
+  "nombre": "Aldo",
+  "nacionalidad": "Peru",
+  "anyoNacimiento": 2001
+}
+
+> {%
+client.global.set("directorId", response.body.id);
+%}
+
+### Obtener Director por ID
+GET http://localhost:8080/directores/7782c0b3-0b54-4824-8382-3c77eb108343
+
+
+### Listar Directores
+GET http://localhost:8080/directores
+
+### Crear Genero
+POST http://localhost:8080/generos
+Content-Type: application/json
+
+{
+  "nombre": "Terror",
+  "descripcion": "triller"
+}
+
+> {%
+client.global.set("generoId", response.body.id);
+%}
+
+### Obtener Genero por ID
+GET http://localhost:8080/generos/251d5f6f-6384-4939-9e07-b52ed95c31f7
+
+### Actualizar Genero
+PUT http://localhost:8080/generos/{{generoId}}
+Content-Type: application/json
+
+{
+  "nombre": "Romantico Actualizado",
+  "descripcion": "Para adolecentes"
+}
+
+### Listar Generos
+GET http://localhost:8080/generos
+
+### Crear Pelicula simple
+POST http://localhost:8080/peliculas
+Content-Type: application/json
+
+{
+  "titulo": "Inception",
+  "sinopsis": "Un ladrón que roba secretos corporativos",
+  "anyoEstreno": 2010,
+  "duracionMinutos": 148,
+  "clasificacion": "PG-13",
+  "directorId": "7782c0b3-0b54-4824-8382-3c77eb108343"
+}
+
+> {%
+client.global.set("peliculaId", response.body.id);
+%}
+
+### Crear Pelicula con generos
+POST http://localhost:8080/peliculas/con-generos
+Content-Type: application/json
+
+{
+  "titulo": "Batman",
+  "sinopsis": "Oscuro",
+  "anyoEstreno": 2022,
+  "duracionMinutos": 180,
+  "clasificacion": "PG-13",
+  "directorId": "7782c0b3-0b54-4824-8382-3c77eb108343",
+  "generoIds": ["251d5f6f-6384-4939-9e07-b52ed95c31f7"]
+}
+
+> {%
+client.global.set("peliculaConGenerosId", response.body.id);
+%}
+
+### Listar Peliculas (debe incluir director y generos)
+GET http://localhost:8080/peliculas
+
+### Obtener Pelicula por ID
+GET http://localhost:8080/peliculas/8d8d8a41-a22d-4a12-8baf-a72084a81f04
+
+### Actualizar Pelicula
+PUT http://localhost:8080/peliculas/8d8d8a41-a22d-4a12-8baf-a72084a81f04
+Content-Type: application/json
+
+{
+  "titulo": "Inception Actualizado",
+  "sinopsis": "Un ladrón que roba secretos corporativos en sueños",
+  "anyoEstreno": 2010,
+  "duracionMinutos": 148,
+  "clasificacion": "PG-13",
+  "directorId": "7782c0b3-0b54-4824-8382-3c77eb108343"
+}
+
+### Eliminar Pelicula
+DELETE http://localhost:8080/peliculas/{{peliculaId}}
+
+### Eliminar Director
+DELETE http://localhost:8080/directores/{{directorId}}
+
+### Eliminar Genero
+DELETE http://localhost:8080/generos/{{generoId}}
+
+### Probar error: Crear Director con nombre duplicado
+POST http://localhost:8080/directores
+Content-Type: application/json
+
+{
+  "nombre": "Aldo",
+  "nacionalidad": "Mexico",
+  "anyoNacimiento": 1990
+}
+
+### Probar error: Crear Pelicula con titulo duplicado
+POST http://localhost:8080/peliculas
+Content-Type: application/json
+
+{
+  "titulo": "Batman",
+  "sinopsis": "Otra sinopsis",
+  "anyoEstreno": 2023,
+  "duracionMinutos": 120,
+  "clasificacion": "R",
+  "directorId": "{{directorId}}"
+}
