@@ -12,9 +12,12 @@ import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.Map;
 
+// Clase central para manejar errores de toda la API.
+// Evita repetir try/catch en cada controller.
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
+    // Maneja recursos no encontrados y responde 404.
     @ExceptionHandler(ResourceNotFoundException.class)
     public ResponseEntity<ErrorResponseDTO> handleResourceNotFound(
             ResourceNotFoundException ex,
@@ -23,6 +26,7 @@ public class GlobalExceptionHandler {
         return buildResponse(HttpStatus.NOT_FOUND, ex.getMessage(), request, null);
     }
 
+    // Maneja duplicados y responde 400.
     @ExceptionHandler(DuplicateResourceException.class)
     public ResponseEntity<ErrorResponseDTO> handleDuplicateResource(
             DuplicateResourceException ex,
@@ -31,6 +35,7 @@ public class GlobalExceptionHandler {
         return buildResponse(HttpStatus.BAD_REQUEST, ex.getMessage(), request, null);
     }
 
+    // Maneja errores producidos por @Valid en los RequestDTO.
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ErrorResponseDTO> handleValidation(
             MethodArgumentNotValidException ex,
@@ -43,6 +48,7 @@ public class GlobalExceptionHandler {
         return buildResponse(HttpStatus.BAD_REQUEST, "Datos de entrada inválidos", request, errors);
     }
 
+    // Captura cualquier otro error no controlado.
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErrorResponseDTO> handleGeneralException(
             Exception ex,
@@ -51,6 +57,7 @@ public class GlobalExceptionHandler {
         return buildResponse(HttpStatus.INTERNAL_SERVER_ERROR, ex.getMessage(), request, null);
     }
 
+    // Construye el DTO de error con el mismo formato para todos los casos.
     private ResponseEntity<ErrorResponseDTO> buildResponse(
             HttpStatus status,
             String message,

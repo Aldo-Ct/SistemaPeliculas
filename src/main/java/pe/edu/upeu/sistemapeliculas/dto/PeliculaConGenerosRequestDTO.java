@@ -17,6 +17,7 @@ import java.util.UUID;
 @AllArgsConstructor
 public class PeliculaConGenerosRequestDTO {
 
+    // Datos principales de la pelicula.
     @NotBlank(message = "El título es obligatorio")
     @Size(max = 200, message = "El título debe tener máximo 200 caracteres")
     private String titulo;
@@ -38,6 +39,7 @@ public class PeliculaConGenerosRequestDTO {
     @NotNull(message = "El directorId es obligatorio")
     private UUID directorId;
 
+    // Lista de generos existentes que se asignaran a la pelicula.
     @NotEmpty(message = "Debe incluir al menos un género")
     private List<UUID> generoIds;
 }

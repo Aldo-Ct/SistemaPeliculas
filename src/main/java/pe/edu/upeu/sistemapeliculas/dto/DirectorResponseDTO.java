@@ -10,6 +10,7 @@ import java.util.UUID;
 @NoArgsConstructor
 @AllArgsConstructor
 public class DirectorResponseDTO {
+    // Datos que la API devuelve al cliente despues de consultar o guardar un director.
     private UUID id;
     private String nombre;
     private String nacionalidad;

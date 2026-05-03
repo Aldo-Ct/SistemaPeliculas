@@ -21,11 +21,14 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class GeneroServiceImpl implements GeneroService {
 
+    // Repositorio para acceder a la tabla de generos.
     private final GeneroRepository generoRepository;
+    // Mapper para convertir entre Genero y sus DTOs.
     private final GeneroMapper generoMapper;
 
     @Override
     public GeneroResponseDTO save(GeneroRequestDTO dto) {
+        // Evita registrar dos generos con el mismo nombre.
         if (generoRepository.existsByNombre(dto.getNombre())) {
             throw new DuplicateResourceException("Ya existe un género con el nombre: " + dto.getNombre());
         }
@@ -36,6 +39,7 @@ public class GeneroServiceImpl implements GeneroService {
 
     @Override
     public GeneroResponseDTO update(UUID id, GeneroRequestDTO dto) {
+        // Busca el genero antes de actualizarlo.
         Genero genero = generoRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Género no encontrado con id: " + id));
         if (!genero.getNombre().equals(dto.getNombre()) && generoRepository.existsByNombre(dto.getNombre())) {
@@ -49,6 +53,7 @@ public class GeneroServiceImpl implements GeneroService {
 
     @Override
     public List<GeneroResponseDTO> getAll() {
+        // Lista todos los generos y los convierte a DTO.
         return generoRepository.findAll()
                 .stream()
                 .map(generoMapper::toResponseDTO)
@@ -57,6 +62,7 @@ public class GeneroServiceImpl implements GeneroService {
 
     @Override
     public GeneroResponseDTO getById(UUID id) {
+        // Devuelve 404 si el genero no existe.
         Genero genero = generoRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Género no encontrado con id: " + id));
         return generoMapper.toResponseDTO(genero);
@@ -64,6 +70,7 @@ public class GeneroServiceImpl implements GeneroService {
 
     @Override
     public void deleteById(UUID id) {
+        // Controla que no se intente eliminar un genero inexistente.
         if (!generoRepository.existsById(id)) {
             throw new ResourceNotFoundException("Género no encontrado con id: " + id);
         }

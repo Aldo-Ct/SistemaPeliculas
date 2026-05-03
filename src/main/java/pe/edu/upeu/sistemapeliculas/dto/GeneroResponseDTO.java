@@ -10,6 +10,7 @@ import java.util.UUID;
 @NoArgsConstructor
 @AllArgsConstructor
 public class GeneroResponseDTO {
+    // Datos que la API devuelve al cliente para representar un genero.
     private UUID id;
     private String nombre;
     private String descripcion;

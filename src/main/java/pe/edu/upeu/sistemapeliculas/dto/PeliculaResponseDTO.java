@@ -10,6 +10,7 @@ import java.util.UUID;
 @NoArgsConstructor
 @AllArgsConstructor
 public class PeliculaResponseDTO {
+    // Respuesta simple de pelicula, usada cuando no se necesita listar generos.
     private UUID id;
     private String titulo;
     private String sinopsis;

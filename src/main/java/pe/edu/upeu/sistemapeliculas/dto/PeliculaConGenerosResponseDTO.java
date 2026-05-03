@@ -11,6 +11,7 @@ import java.util.UUID;
 @NoArgsConstructor
 @AllArgsConstructor
 public class PeliculaConGenerosResponseDTO {
+    // Respuesta completa de pelicula con nombre del director y nombres de generos.
     private UUID id;
     private String titulo;
     private String sinopsis;

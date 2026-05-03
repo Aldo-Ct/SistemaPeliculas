@@ -21,11 +21,14 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class DirectorServiceImpl implements DirectorService {
 
+    // Repositorio para consultar y guardar directores.
     private final DirectorRepository directorRepository;
+    // Mapper para convertir Entity <-> DTO.
     private final DirectorMapper directorMapper;
 
     @Override
     public DirectorResponseDTO save(DirectorRequestDTO dto) {
+        // Valida la regla de negocio: no permitir nombres duplicados.
         if (directorRepository.existsByNombre(dto.getNombre())) {
             throw new DuplicateResourceException("Ya existe un director con el nombre: " + dto.getNombre());
         }
@@ -36,6 +39,7 @@ public class DirectorServiceImpl implements DirectorService {
 
     @Override
     public DirectorResponseDTO update(UUID id, DirectorRequestDTO dto) {
+        // Busca el director; si no existe, lanza 404.
         Director director = directorRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Director no encontrado con id: " + id));
         if (!director.getNombre().equals(dto.getNombre()) && directorRepository.existsByNombre(dto.getNombre())) {
@@ -50,6 +54,7 @@ public class DirectorServiceImpl implements DirectorService {
 
     @Override
     public List<DirectorResponseDTO> getAll() {
+        // Convierte cada entidad Director en DirectorResponseDTO.
         return directorRepository.findAll()
                 .stream()
                 .map(directorMapper::toResponseDTO)
@@ -58,6 +63,7 @@ public class DirectorServiceImpl implements DirectorService {
 
     @Override
     public DirectorResponseDTO getById(UUID id) {
+        // findById devuelve Optional; orElseThrow controla el caso no encontrado.
         Director director = directorRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Director no encontrado con id: " + id));
         return directorMapper.toResponseDTO(director);
@@ -65,6 +71,7 @@ public class DirectorServiceImpl implements DirectorService {
 
     @Override
     public void deleteById(UUID id) {
+        // Antes de eliminar se valida que el recurso exista.
         if (!directorRepository.existsById(id)) {
             throw new ResourceNotFoundException("Director no encontrado con id: " + id);
         }
